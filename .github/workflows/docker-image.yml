@@ -31,7 +31,7 @@ jobs:
       env:
         DOCKER_USER: ${{ secrets.DOCKER_USER }}
         DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-        NEW_VERSION: ${{ steps.version.outputs.version }}
+        
       run: |
         echo "Iniciando login"
         docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
@@ -40,15 +40,19 @@ jobs:
 
 
 
-#    - name: Build Docker image
-#      run: |
-#        docker build -t ittexisdev/docker-graphql:0.0.2 .
-#        docker build -t ittexisdev/docker-graphql:latest .
-#        
-#    - name: Push Docker image
-#      run: |
-#        docker push ittexisdev/docker-graphql:0.0.2
-#        docker push ittexisdev/docker-graphql:latest
+    - name: Build Docker image
+      env:
+        NEW_VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        docker build -t ittexisdev/docker-graphql:$NEW_VERSION .
+        docker build -t ittexisdev/docker-graphql:latest .
+        
+    - name: Push Docker image
+      env:
+        NEW_VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        docker push ittexisdev/docker-graphql:$NEW_VERSION
+        docker push ittexisdev/docker-graphql:latest
 
 
         
