@@ -34,6 +34,7 @@ jobs:
     - name: Push Docker image
       run: |
         docker push ittexisdev/docker-graphql:0.0.2
+        docker push ittexisdev/docker-graphql:latest
 
 
         
